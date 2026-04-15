@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>登録ありがとうございます</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #1a1b2e;
+    color: #fff;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+/* 背景のグラデーション */
+body::before {
+content: ‘’;
+position: fixed;
+top: 0; left: 0; right: 0; bottom: 0;
+background:
+radial-gradient(ellipse at 20% 20%, rgba(91,106,191,0.2) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 80%, rgba(201,123,155,0.15) 0%, transparent 50%),
+radial-gradient(ellipse at 50% 50%, rgba(91,106,191,0.05) 0%, transparent 80%);
+z-index: 0;
+}
+
+/* 紙吹雪 */
+.confetti-container { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.confetti {
+position: absolute;
+width: 10px;
+height: 10px;
+top: -20px;
+animation: confettiFall linear forwards;
+}
+.confetti:nth-child(1) { left: 5%; background: #5b6abf; animation-duration: 3.2s; animation-delay: 0s; border-radius: 2px; transform: rotate(15deg); }
+.confetti:nth-child(2) { left: 15%; background: #c97b9b; animation-duration: 2.8s; animation-delay: 0.2s; border-radius: 50%; width: 8px; height: 8px; }
+.confetti:nth-child(3) { left: 25%; background: #06C755; animation-duration: 3.5s; animation-delay: 0.1s; border-radius: 2px; width: 6px; height: 12px; }
+.confetti:nth-child(4) { left: 35%; background: #f0c040; animation-duration: 2.6s; animation-delay: 0.4s; border-radius: 50%; }
+.confetti:nth-child(5) { left: 45%; background: #5b6abf; animation-duration: 3.0s; animation-delay: 0.3s; width: 12px; height: 6px; border-radius: 2px; }
+.confetti:nth-child(6) { left: 55%; background: #c97b9b; animation-duration: 3.3s; animation-delay: 0.15s; border-radius: 2px; transform: rotate(-20deg); }
+.confetti:nth-child(7) { left: 65%; background: #06C755; animation-duration: 2.9s; animation-delay: 0.5s; border-radius: 50%; width: 8px; height: 8px; }
+.confetti:nth-child(8) { left: 75%; background: #f0c040; animation-duration: 3.1s; animation-delay: 0.25s; width: 6px; height: 12px; border-radius: 2px; }
+.confetti:nth-child(9) { left: 85%; background: #5b6abf; animation-duration: 2.7s; animation-delay: 0.35s; border-radius: 50%; }
+.confetti:nth-child(10) { left: 95%; background: #c97b9b; animation-duration: 3.4s; animation-delay: 0.05s; border-radius: 2px; width: 12px; height: 6px; }
+.confetti:nth-child(11) { left: 10%; background: #f0c040; animation-duration: 3.6s; animation-delay: 0.6s; border-radius: 50%; width: 7px; height: 7px; }
+.confetti:nth-child(12) { left: 50%; background: #06C755; animation-duration: 2.5s; animation-delay: 0.45s; border-radius: 2px; transform: rotate(30deg); }
+
+.container {
+max-width: 480px;
+margin: 0 auto;
+padding: 48px 24px;
+text-align: center;
+position: relative;
+z-index: 2;
+}
+
+.celebration-icon {
+width: 100px;
+height: 100px;
+margin: 0 auto 28px;
+background: linear-gradient(145deg, rgba(91,106,191,0.3), rgba(201,123,155,0.2));
+border: 2px solid rgba(255,255,255,0.1);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 50px;
+backdrop-filter: blur(10px);
+animation: celebrationPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+position: relative;
+}
+.celebration-icon::before {
+content: ‘’;
+position: absolute;
+inset: -4px;
+border-radius: 50%;
+border: 2px solid rgba(91,106,191,0.3);
+animation: ringPulse 2s ease-out infinite;
+}
+
+.eyebrow {
+font-family: ‘Playfair Display’, serif;
+font-size: 13px;
+font-weight: 600;
+color: rgba(255,255,255,0.5);
+letter-spacing: 0.2em;
+text-transform: uppercase;
+margin-bottom: 12px;
+animation: fadeUp 0.6s 0.2s ease-out both;
+}
+
+h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: 28px;
+font-weight: 800;
+line-height: 1.4;
+margin-bottom: 16px;
+animation: fadeUp 0.6s 0.3s ease-out both;
+}
+h1 .gradient {
+background: linear-gradient(135deg, #7b88d4, #c97b9b);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.message {
+font-size: 14px;
+color: rgba(255,255,255,0.6);
+line-height: 1.85;
+margin-bottom: 36px;
+animation: fadeUp 0.6s 0.4s ease-out both;
+}
+
+.steps {
+animation: fadeUp 0.6s 0.5s ease-out both;
+}
+.step {
+display: flex;
+gap: 16px;
+align-items: flex-start;
+text-align: left;
+padding: 16px 20px;
+margin-bottom: 12px;
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(255,255,255,0.08);
+border-radius: 16px;
+backdrop-filter: blur(10px);
+transition: background 0.25s;
+}
+.step:hover { background: rgba(255,255,255,0.08); }
+.step-num {
+flex-shrink: 0;
+width: 36px;
+height: 36px;
+background: linear-gradient(135deg, #5b6abf, #7b88d4);
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘Playfair Display’, serif;
+font-size: 16px;
+font-weight: 700;
+color: #fff;
+}
+.step-text {
+font-size: 13px;
+color: rgba(255,255,255,0.75);
+line-height: 1.7;
+}
+.step-text strong { color: #fff; }
+
+footer {
+margin-top: 40px;
+font-size: 11px;
+color: rgba(255,255,255,0.2);
+animation: fadeUp 0.6s 0.6s ease-out both;
+}
+
+@keyframes celebrationPop {
+0% { opacity: 0; transform: scale(0.3) rotate(-15deg); }
+60% { transform: scale(1.1) rotate(5deg); }
+100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes ringPulse {
+0% { opacity: 1; transform: scale(1); }
+100% { opacity: 0; transform: scale(1.4); }
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes confettiFall {
+0% { top: -20px; opacity: 1; transform: rotate(0deg) translateX(0); }
+25% { transform: rotate(90deg) translateX(15px); }
+50% { transform: rotate(180deg) translateX(-10px); opacity: 1; }
+75% { transform: rotate(270deg) translateX(20px); }
+100% { top: 110vh; opacity: 0; transform: rotate(360deg) translateX(-5px); }
+}
+</style>
+
+<!-- TikTok Pixel Code Start -->
+
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+  ttq.load('D7FIBCRC77UB839JTO5G');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+
+<!-- TikTok Pixel Code End -->
+
+</head>
+<body>
+
+<div class="confetti-container">
+  <div class="confetti"></div><div class="confetti"></div><div class="confetti"></div>
+  <div class="confetti"></div><div class="confetti"></div><div class="confetti"></div>
+  <div class="confetti"></div><div class="confetti"></div><div class="confetti"></div>
+  <div class="confetti"></div><div class="confetti"></div><div class="confetti"></div>
+</div>
+
+<div class="container">
+  <div class="celebration-icon">🎉</div>
+  <div class="eyebrow">Registration Complete</div>
+  <h1><span class="gradient">登録ありがとう</span><br>ございます！</h1>
+  <p class="message">LINE友だち追加が完了しました。<br>トーク画面に戻り、<br>質問に返答をお願いいたします。</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>LINEのトーク画面</strong>に戻り、ご質問にお答えください。</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>受付を済ませて</strong>プレゼントをお受け取りください。</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">通知をONにしておくと、<strong>お得な情報</strong>を見逃しません。</div>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 All Rights Reserved.</footer>
+</div>
+
+<!-- ★ ページ読み込み完了後にピクセル発火 -->
+
+<script>
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    if (typeof ttq !== 'undefined') {
+      ttq.track('Contact');
+      ttq.track('ClickButton');
+      ttq.track('CompleteRegistration');
+    }
+  }, 1000);
+});
+</script>
+
+</body>
+</html>
